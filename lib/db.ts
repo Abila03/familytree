@@ -2,8 +2,8 @@ import { createClient } from '@supabase/supabase-js';
 import { FamilyMember } from '../types/family';
 import { initialFamilyData } from '../data/mockFamily';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co';
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
@@ -11,6 +11,12 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
  * Mengambil data silsilah keluarga dari Supabase
  */
 export async function getFamilyData(): Promise<FamilyMember> {
+  // Jika masih menggunakan URL placeholder (misal saat build time tanpa env), return mock data langsung
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    console.warn('NEXT_PUBLIC_SUPABASE_URL tidak ditemukan, menggunakan mock data.');
+    return initialFamilyData;
+  }
+
   try {
     const { data, error } = await supabase
       .from('family_tree')
@@ -19,8 +25,7 @@ export async function getFamilyData(): Promise<FamilyMember> {
       .single();
 
     if (error || !data) {
-      console.log('Data di Supabase belum ada, menggunakan data awal (mock).');
-      // Jika data di database belum ada, kita inisialisasi simpan data mock pertama kali
+      console.log('Data di Supabase belum ada, mengunggah data mock pertama kali...');
       await saveFamilyData(initialFamilyData);
       return initialFamilyData;
     }
@@ -36,6 +41,10 @@ export async function getFamilyData(): Promise<FamilyMember> {
  * Menyimpan / Update seluruh pohon keluarga ke Supabase
  */
 export async function saveFamilyData(updatedData: FamilyMember): Promise<FamilyMember> {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    throw new Error('NEXT_PUBLIC_SUPABASE_URL tidak terkonfigurasi.');
+  }
+
   try {
     const { error } = await supabase
       .from('family_tree')
