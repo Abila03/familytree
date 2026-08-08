@@ -15,7 +15,6 @@ interface MemberDetailModalProps {
 
 export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
   member,
-  isRoot,
   onClose,
   onEdit,
   onDelete,

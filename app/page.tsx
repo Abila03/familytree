@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { FamilyMember } from '../types/family';
 import { TreeNode } from '../components/TreeNode';
 import { MemberDetailModal } from '../components/MemberDetailModal';
@@ -20,7 +20,7 @@ export default function HomePage() {
   const [editingMember, setEditingMember] = useState<FamilyMember | null>(null);
   const [targetParentId, setTargetParentId] = useState<string | undefined>(undefined);
   const [isAddingSpouse, setIsAddingSpouse] = useState<boolean>(false);
-  const [isAddingParent, setIsAddingParent] = useState<boolean>(false);
+  const [, setIsAddingParent] = useState<boolean>(false);
 
   useEffect(() => {
   fetch('/api/family')

@@ -1,6 +1,6 @@
 import React from 'react';
 import { FamilyMember } from '../types/family';
-import { User, Heart, Calendar } from 'lucide-react';
+import { User, Calendar } from 'lucide-react';
 
 interface MemberCardProps {
   member: FamilyMember;
