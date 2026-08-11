@@ -2,8 +2,9 @@ import { createClient } from '@supabase/supabase-js';
 import { FamilyMember } from '../types/family';
 import { initialFamilyData } from '../data/mockFamily';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co';
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder';
+// Gunakan URL valid sebagai fallback agar SDK Supabase tidak crash saat build
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://xyz.supabase.co';
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.dummy';
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
@@ -11,9 +12,9 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
  * Mengambil data silsilah keluarga dari Supabase
  */
 export async function getFamilyData(): Promise<FamilyMember> {
-  // Jika masih menggunakan URL placeholder (misal saat build time tanpa env), return mock data langsung
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-    console.warn('NEXT_PUBLIC_SUPABASE_URL tidak ditemukan, menggunakan mock data.');
+  // Jika env belum diset dengan benar
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL.includes('xyz.supabase.co')) {
+    console.warn('NEXT_PUBLIC_SUPABASE_URL belum terkonfigurasi, menggunakan mock data.');
     return initialFamilyData;
   }
 
