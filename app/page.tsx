@@ -74,8 +74,8 @@ export default function HomePage() {
             <Network className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-800">Silsilah Keluarga (Family Tree)</h1>
-            <p className="text-xs text-slate-500">Visualisasi & Kelola Pohon Keluarga</p>
+            <h1 className="text-xl font-bold text-slate-800">Bani Ahjat Family Tree</h1>
+            <p className="text-xs text-slate-500">Jember, Jawa Timur</p> 
           </div>
         </div>
 

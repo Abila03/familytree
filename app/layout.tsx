@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css'; // Pastikan CSS utama/Tailwind di-import di sini
 
 export const metadata: Metadata = {
-  title: 'Silsilah Keluarga (Family Tree)',
+  title: 'Bani Ahjat Family Tree',
   description: 'Aplikasi Visualisasi dan Kelola Pohon Keluarga',
 };
 
