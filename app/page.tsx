@@ -42,7 +42,6 @@ export default function HomePage() {
       setLoading(false);
     });
   }, []);
-
   const handleSaveMember = async (
     data: Partial<FamilyMember>,
     parentId?: string,
@@ -52,12 +51,10 @@ export default function HomePage() {
     console.log('Saving member:', data, parentId, isSpouse);
     setIsFormOpen(false);
   };
-
   const handleDelete = (id: string) => {
     console.log('Deleting member:', id);
     setSelectedMember(null);
   };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-600">
@@ -65,7 +62,6 @@ export default function HomePage() {
       </div>
     );
   }
-
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <header className="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-30 shadow-sm flex items-center justify-between">
@@ -78,9 +74,8 @@ export default function HomePage() {
             <p className="text-xs text-slate-500">Jember, Jawa Timur</p> 
           </div>
         </div>
-
         <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
-          <button onClick={() => setZoomLevel((p) => Math.max(p - 0.1, 0.5))} className="p-2 hover:bg-white rounded-lg">
+          <button onClick={() => setZoomLevel((p) => Math.max(p - 0.1, 0.1))} className="p-2 hover:bg-white rounded-lg">
             <ZoomOut className="w-4 h-4" />
           </button>
           <span className="text-xs font-semibold px-2">{Math.round(zoomLevel * 100)}%</span>
@@ -92,7 +87,6 @@ export default function HomePage() {
           </button>
         </div>
       </header>
-
       <main className="flex-1 overflow-auto p-12 relative flex justify-center items-start">
         <div className="transition-transform duration-200 origin-top flex justify-center py-6 min-w-max" style={{ transform: `scale(${zoomLevel})` }}>
           {familyData && (
@@ -104,7 +98,6 @@ export default function HomePage() {
           )}
         </div>
       </main>
-
       {/* Modal Detail */}
       <MemberDetailModal
         member={selectedMember}
@@ -140,7 +133,6 @@ export default function HomePage() {
           setIsFormOpen(true);
         }}
       />
-
       {/* Modal Form Tambah/Edit */}
       <MemberFormModal
         isOpen={isFormOpen}

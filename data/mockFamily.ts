@@ -38,7 +38,7 @@ export const initialFamilyData: FamilyMember = {
       },
       children: [
         {
-          id: '5',
+          id: '15',
           name: 'Aditya Pratama Soewito',
           relationTitle: 'Anak Sulung',
           gender: 'male',
@@ -67,7 +67,7 @@ export const initialFamilyData: FamilyMember = {
           ]
         },
         {
-          id: '8',
+          id: '16',
           name: 'Anisa Rahma Soewito',
           relationTitle: 'Anak Bungsu',
           gender: 'female',
@@ -76,7 +76,7 @@ export const initialFamilyData: FamilyMember = {
           bio: 'Dokter muda di RSUD Bandung.'
         },
         {
-          id: '51',
+          id: '17',
           name: 'Aditya Pratama Soewito',
           relationTitle: 'Anak Sulung',
           gender: 'male',
@@ -87,7 +87,7 @@ export const initialFamilyData: FamilyMember = {
       ]
     },
     {
-      id: '4',
+      id: '5',
       name: 'M. Askal Fansuri',
       relationTitle: 'Ayah/Pakde Askal',
       gender: 'male',
@@ -95,7 +95,7 @@ export const initialFamilyData: FamilyMember = {
       avatarUrl: '',
       bio: 'Anak sulung. Insinyur sipil dan pecinta seni ukir.',
       spouse: {
-        id: '45',
+        id: '6',
         name: 'Sri Wahyuni',
         relationTitle: 'Ibu / Bibi',
         gender: 'female',
@@ -105,7 +105,7 @@ export const initialFamilyData: FamilyMember = {
       },
       children: [
         {
-          id: '5',
+          id: '18',
           name: 'Aditya Pratama Soewito',
           relationTitle: 'Anak Sulung',
           gender: 'male',
@@ -134,7 +134,7 @@ export const initialFamilyData: FamilyMember = {
           ]
         },
         {
-          id: '8',
+          id: '19',
           name: 'Anisa Rahma Soewito',
           relationTitle: 'Anak Bungsu',
           gender: 'female',
@@ -145,7 +145,7 @@ export const initialFamilyData: FamilyMember = {
       ]
     },
     {
-      id: '5',
+      id: '7',
       name: 'Madaam Anieq Fatati',
       relationTitle: 'Tante Anieq',
       gender: 'female',
@@ -153,7 +153,7 @@ export const initialFamilyData: FamilyMember = {
       avatarUrl: '',
       bio: 'Anak ketiga. Dosen Ekonomi Pembangunan.',
       spouse: {
-        id: '10',
+        id: '8',
         name: 'Sugeng Nurdiyono',
         relationTitle: 'Om Sugeng',
         gender: 'male',
